@@ -8,6 +8,7 @@ type Props = {
   icon: ReactNode;
   label?: string;
   children?: ReactNode; // for custom John Doe card
+  className?: string;
 };
 
 export default function FloatingCard({

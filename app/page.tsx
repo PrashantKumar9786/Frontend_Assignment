@@ -40,7 +40,7 @@ export default function Home() {
               color="blue"
               icon={<FileText size={28} />}
               label="Billing"
-              className="w-[180px]"
+              // className="w-[180px]"
             />
           </motion.div>
           <motion.div
