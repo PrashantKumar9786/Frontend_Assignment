@@ -1,65 +1,124 @@
-import Image from "next/image";
+// app/page.tsx
+"use client";
+import { Gavel, FileText, CheckSquare, User } from "lucide-react";
+import FloatingCard from "@/components/FloatingCard";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="relative min-h-screen bg-[#F7F8FD] overflow-hidden flex items-center justify-center py-12">
+      {/* Blurred shapes behind */}
+      <div className="absolute left-0 top-10 w-[450px] h-[200px] rounded-full bg-blue-200 opacity-40 blur-2xl" />
+      <div className="absolute right-0 top-40 w-[350px] h-[170px] rounded-full bg-blue-100 opacity-30 blur-2xl" />
+
+      {/* Content container */}
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl items-center">
+        {/* Left: Text */}
+        <section className="space-y-4">
+          <h1 className="text-4xl md:text-5xl font-sans font-normal text-gray-700 leading-tight">
+            A single platform to <br />
+            <span className="font-bold text-legal-dark">manage</span> every part
+            of your <br />{" "}
+            <span className="text-legal-orange font-bold">legal work</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-blue-900/70 text-base max-w-md">
+            Track matters, coordinate schedules, manage clients, centralize
+            documents, and handle communication – all in one system.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        </section>
+
+        {/* Right: Floating Pills */}
+        <section className="relative h-[380px]">
+          {/* Animate the cards with framer-motion for bonus */}
+          <motion.div
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15, duration: 0.5 }}
+            className="absolute top-58 left-28 rotate-[15deg]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <FloatingCard
+              color="blue"
+              icon={<FileText size={28} />}
+              label="Billing"
+              className="w-[180px]"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.3, duration: 0.55 }}
+            className="absolute left-[-180px] top-[390px] -rotate-[10deg]"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <FloatingCard
+              color="orange"
+              icon={<Gavel size={28} />}
+              label="Matters"
+              className="w-[190px]"
+            />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.45, duration: 0.55 }}
+            className="absolute right-7 top-[441px] rotate-[-10deg]"
+          >
+            <FloatingCard
+              color="dark"
+              icon={<FileText size={28} />}
+              label="Documents"
+              className="w-[200px]"
+            />
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 60, x: 10 }}
+            animate={{ opacity: 1, y: 0, x: 0 }}
+            transition={{ delay: 0.6, duration: 0.5 }}
+            className="absolute left-1 top-[445px] -rotate-[0deg]"
+          >
+            <FloatingCard
+              color="dark"
+              icon={<CheckSquare size={28} />}
+              label="Tasks"
+              className="w-[180px]"
+            />
+          </motion.div>
+          {/* John Doe Portal Card (unique, light, avatar, more text): */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.75, duration: 0.55 }}
+            className="absolute left-[100px] top-[325px] -rotate-[-4deg] w-[304px]"
+          >
+            <FloatingCard color="light" icon={<User size={28} />}>
+              <div className="flex items-center gap-2">
+                <img
+                  src="https://randomuser.me/api/portraits/men/22.jpg"
+                  alt=""
+                  className="w-8 h-8 rounded-full border"
+                />
+                <div>
+                  <span className="block font-bold">John Doe - Portal</span>
+                  <span className="block text-xs text-gray-500">
+                    "Hey! Could you please review a document?"
+                  </span>
+                </div>
+              </div>
+            </FloatingCard>
+          </motion.div>
+        </section>
+      </div>
+      {/* Mobile: Stack or hide floater pills for clarity */}
+      <style jsx>{`
+        @media (max-width: 768px) {
+          section.relative {
+            min-height: 180px !important;
+          }
+          section.relative > div {
+            position: static !important;
+            margin-bottom: 1.5rem !important;
+          }
+        }
+      `}</style>
+    </main>
   );
 }
